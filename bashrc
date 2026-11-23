@@ -946,6 +946,8 @@ function linux_bf4
 	sudo make install
 }
 
+#  Build with CONFIG_REF_TRACKER=y and CONFIG_NET_DEV_REFCNT_TRACKER=y. The "waiting for ens7" message should then print the holders' stacks.
+
 function cloud_linux
 {
 	local branch=$1
@@ -9232,7 +9234,7 @@ set +x
 
 alias restart-udev='sudo systemctl restart systemd-udevd.service'
 
-alias all_without_nvme="./configure --all --without-nvmf_host-mod --without-nvmf_target-mod -j$(nproc)"
+alias all_without_nvme="./configure --all --without-nvmf_host-mod --without-nvmf_target-mod --without-memtrack -j$(nproc)"
 
 alias ofed-configure-all="./configure -j \
     --with-core-mod --with-user_mad-mod --with-user_access-mod --with-addr_trans-mod --with-mlx5-mod  \
@@ -16304,7 +16306,7 @@ function cloud_ofed
 	mkdir 2
 	cd 2
 # 	git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_24_10
-	git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_26_01_vr_1_0
+	git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_26_01_vr
 # 	git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_26_10
 	cd mlnx-ofa_kernel-4.0
 	git fetch --tags
