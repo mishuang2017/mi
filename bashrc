@@ -364,9 +364,8 @@ alias clone-git='git clone git@github.com:git/git.git'
 alias clone-sflowtool='git clone https://github.com/sflow/sflowtool.git'
 alias clone-gdb="git clone git://sourceware.org/git/binutils-gdb.git"
 alias clone-ethtool='git clone https://git.kernel.org/pub/scm/network/ethtool/ethtool.git'
-alias clone-ofed='git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_26_01_vr;  cp ~cmi/commit-msg mlnx-ofa_kernel-4.0/.git/hooks/'
-alias clone-ofed2='git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_26_10;  cp ~cmi/commit-msg mlnx-ofa_kernel-4.0/.git/hooks/'
-alias clone-ofed3='git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_27_01_7_3_rebase;  cp ~cmi/commit-msg mlnx-ofa_kernel-4.0/.git/hooks/'
+alias clone-ofed_vr='git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_26_01_vr;  cp ~cmi/commit-msg mlnx-ofa_kernel-4.0/.git/hooks/'
+alias clone-ofed='git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_27_01;  cp ~cmi/commit-msg mlnx-ofa_kernel-4.0/.git/hooks/'
 alias clone-asap='git clone "ssh://cmi@git-nbu.nvidia.com:12023/cloud_networking/asap_dev_reg"'
 alias clone-iproute2='git clone ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/iproute2 --branch=mlnx_ofed_25_10'
 alias clone-iproute2-upstream='git clone git://git.kernel.org/pub/scm/linux/kernel/git/shemminger/iproute2.git'
@@ -14899,6 +14898,7 @@ function build_doca
 
 function cloud_setup2
 {
+	sudo env DEBIAN_FRONTEND=noninteractive apt install --yes --no-install-recommends universal-ctags cscope
 	sudo env DEBIAN_FRONTEND=noninteractive apt install --yes --no-install-recommends rsync htop pciutils vim diffstat texinfo gdb zip bison flex cmake make pv dkms
 	sudo env DEBIAN_FRONTEND=noninteractive apt install --yes --no-install-recommends dracut-network
 	sudo env DEBIAN_FRONTEND=noninteractive apt install --yes --no-install-recommends kexec-tools

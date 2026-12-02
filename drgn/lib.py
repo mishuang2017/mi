@@ -9,6 +9,7 @@ import os
 import subprocess
 import drgn
 import socket
+import re
 # print(__name__)
 
 crash_file = ""
@@ -358,20 +359,40 @@ def get_veth_netdev(veth_name):
 def get_mlx5(dev):
     return netdev_priv(dev, "struct mlx5e_priv")
 
-def get_mlx5e_priv(name):
+# netdev_get_by_name() returns a NULL pointer, not an exception, for an unknown
+# name. netdev_priv(NULL) is then a small bogus address, and the first access to
+# the private data fails far from the cause, e.g.
+#     FaultError: address is not mapped: 0x5ad8
+# (netdev_priv(NULL) + offsetof(struct mlx5e_priv, ppriv)).
+def get_netdev(name):
     dev = netdev_get_by_name(prog['init_net'], name)
+    if dev.value_():
+        return dev
+
+    devs = {}
+    head = prog['init_net'].dev_base_head.address_of_()
+    for d in list_for_each_entry('struct net_device', head, 'dev_list'):
+        devs[d.name.string_().decode()] = d
+
+    # the uplink is enp8s0f0np0 instead of enp8s0f0 once phys_port_name is set
+    alt = [n for n in devs if re.fullmatch(re.escape(name) + r"np\d+", n)]
+    if len(alt) == 1:
+        print("netdev %s not found, using %s" % (name, alt[0]))
+        return devs[alt[0]]
+
+    raise LookupError("netdev '%s' not found in init_net, available: %s" %
+                      (name, " ".join(devs)))
+
+def get_mlx5e_priv(name):
+    dev = get_netdev(name)
     mlx5e_priv = get_mlx5(dev)
     return mlx5e_priv
 
 def get_mlx5_pf0():
-    dev = netdev_get_by_name(prog['init_net'], pf0_name)
-    mlx5e_priv = get_mlx5(dev)
-    return mlx5e_priv
+    return get_mlx5e_priv(pf0_name)
 
 def get_mlx5_pf1():
-    dev = netdev_get_by_name(prog['init_net'], pf1_name)
-    mlx5e_priv = get_mlx5(dev)
-    return mlx5e_priv
+    return get_mlx5e_priv(pf1_name)
 
 def get_pf0_netdev():
     dev = netdev_get_by_name(prog['init_net'], pf0_name)

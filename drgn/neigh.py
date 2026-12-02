@@ -13,6 +13,13 @@ import lib
 mlx5e_priv = lib.get_mlx5_pf0()
 mlx5e_rep_priv = mlx5e_priv.ppriv
 
+# ppriv (struct mlx5e_rep_priv) is only set on a representor, i.e. in switchdev
+# mode. In legacy mode it is NULL and there are no neigh/encap entries to dump.
+if mlx5e_rep_priv.value_() == 0:
+    sys.exit("%s: ppriv is NULL, not an uplink representor "
+             "(eswitch not in switchdev mode?)" %
+             mlx5e_priv.netdev.name.string_().decode())
+
 def print_neigh_hash_entry(n):
     print(n)
 #     print("mlx5e_neigh.dst_ip: %s" % n.m_neigh.dst_ip.v6.in6_u.u6_addr8)
