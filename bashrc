@@ -367,7 +367,7 @@ alias clone-ethtool='git clone https://git.kernel.org/pub/scm/network/ethtool/et
 alias clone-ofed_vr='git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_26_01_vr;  cp ~cmi/commit-msg mlnx-ofa_kernel-4.0/.git/hooks/'
 alias clone-ofed='git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_27_01;  cp ~cmi/commit-msg mlnx-ofa_kernel-4.0/.git/hooks/'
 alias clone-asap='git clone "ssh://cmi@git-nbu.nvidia.com:12023/cloud_networking/asap_dev_reg"'
-alias clone-iproute2='git clone ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/iproute2 --branch=mlnx_ofed_25_10'
+alias clone-iproute2='git clone ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/iproute2 --branch=mlnx_ofed_27_01'
 alias clone-iproute2-upstream='git clone git://git.kernel.org/pub/scm/linux/kernel/git/shemminger/iproute2.git'
 alias clone-systemtap='git clone git://sourceware.org/git/systemtap.git'
 alias clone-systemd='git clone git@github.com:systemd/systemd.git'
@@ -957,8 +957,7 @@ function cloud_linux
 	tar zvxf linux.tar.gz
 	/bin/rm -f linux.tar.gz &
 	cd linux
-	# /bin/cp -f ~cmi/mi/config .config
-	/bin/cp -f /swgwork/cmi/config.new .config
+	/bin/cp -f ~cmi/mi/config .config
 	sml
 	if [[ -n $branch ]]; then
 		git branch | grep -w $branch
@@ -983,8 +982,7 @@ function cloud_linux_6.8
 	/bin/rm -f linux-bluefield-6.8.tar.gz &
 	ln -s linux-bluefield-6.8 linux
 	cd linux
-	# /bin/cp -f ~cmi/mi/config .config
-	/bin/cp -f /swgwork/cmi/config.new .config
+	/bin/cp -f ~cmi/mi/config .config
 	sml
 	if [[ -n $branch ]]; then
 		git checkout v$branch -b $branch && make-all all
@@ -16306,13 +16304,14 @@ function cloud_ofed
 	mkdir 2
 	cd 2
 # 	git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_24_10
-	git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_26_01_vr
-# 	git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_26_10
+# 	git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_26_01_vr
+	git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_26_10
 	cd mlnx-ofa_kernel-4.0
 	git fetch --tags
 	cd ..
 	tar zcvf 1.tar.gz mlnx-ofa_kernel-4.0
-	scp 1.tar.gz root@$1:/root
+# 	scp 1.tar.gz root@$1:/root
+	scp 1.tar.gz nvidia@$1:~
 }
 
 function cloud_linux_net_next
