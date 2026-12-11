@@ -957,7 +957,7 @@ function cloud_linux
 	tar zvxf linux.tar.gz
 	/bin/rm -f linux.tar.gz &
 	cd linux
-	/bin/cp -f ~cmi/mi/config .config
+	/bin/cp -f /swgwork/cmi/config .config
 	sml
 	if [[ -n $branch ]]; then
 		git branch | grep -w $branch
@@ -982,7 +982,7 @@ function cloud_linux_6.8
 	/bin/rm -f linux-bluefield-6.8.tar.gz &
 	ln -s linux-bluefield-6.8 linux
 	cd linux
-	/bin/cp -f ~cmi/mi/config .config
+	/bin/cp -f /swgwork/cmi/config .config
 	sml
 	if [[ -n $branch ]]; then
 		git checkout v$branch -b $branch && make-all all
@@ -1002,7 +1002,7 @@ function cloud_linux_upstream
 	tar zvxf linux.tar.gz
 	/bin/rm -f linux.tar.gz &
 	cd linux
-	/bin/cp -f ~cmi/mi/config .config
+	/bin/cp -f /swgwork/cmi/config .config
 	sml
 	git branch -D net-next-mlx5
 	fetch net-next-mlx5
@@ -16327,7 +16327,7 @@ function cloud_linux_net_next
 	git checkout FETCH_HEAD
 	git switch -c main
 
-	/bin/cp -f ~cmi/mi/config .config
+	/bin/cp -f /swgwork/cmi/config .config
 	sml
 	if [[ -n $branch ]]; then
 		git checkout v$branch -b $branch && make-all all
