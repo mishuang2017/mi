@@ -1326,8 +1326,8 @@ set -x;
 	sudo /bin/cp -f $src_dir/$module.ko /lib/modules/$(uname -r)/kernel/$driver_dir
 
 	reprobe
-	sudo /etc/init.d/openibd force-stop
-	sudo /etc/init.d/openibd force-start
+# 	sudo /etc/init.d/openibd force-stop
+# 	sudo /etc/init.d/openibd force-start
 set +x
 }
 
@@ -1490,6 +1490,8 @@ function reprobe
 {
 set -x
 #	sudo /etc/init.d/openibd stop
+	sudo modprobe -r bonding
+	sudo modprobe -r ib_umad
 	sudo modprobe -r mlx5_fwctl
 	sudo modprobe -r cls_flower
 	sudo modprobe -r mlx5_fpga_tools
@@ -1497,8 +1499,8 @@ set -x
 	sudo modprobe -r mlx5_ib
 	sudo modprobe -r mlx5_core
 	sudo modprobe -v mlx5_core
-	sudo modprobe -r bonding
-#	sudo modprobe -v mlx5_ib
+	sudo modprobe -v mlx5_ib
+	sudo modprobe -v ib_umad
 
 #	/etc/init.d/network restart
 set +x
@@ -1507,6 +1509,7 @@ set +x
 function unload
 {
 set -x
+	sudo modprobe -r mlx5_fwctl
 	sudo modprobe -r mlx5_vdpa
 	sudo modprobe -r psample
 	sudo modprobe -r mlxfw
@@ -16305,13 +16308,12 @@ function cloud_ofed
 	cd 2
 # 	git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_24_10
 # 	git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_26_01_vr
-	git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_26_10
+	git clone "ssh://cmi@git-nbu.nvidia.com:12023/mlnx_ofed/mlnx-ofa_kernel-4.0" --branch=mlnx_ofed_27_01
 	cd mlnx-ofa_kernel-4.0
 	git fetch --tags
 	cd ..
 	tar zcvf 1.tar.gz mlnx-ofa_kernel-4.0
-# 	scp 1.tar.gz root@$1:/root
-	scp 1.tar.gz nvidia@$1:~
+	scp 1.tar.gz root@$1:~
 }
 
 function cloud_linux_net_next
@@ -16817,3 +16819,10 @@ function bf4_dev
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+function git_root
+{
+	git config --global --add safe.directory /root/mlnx-ofa_kernel-4.0
+	git config --global user.email "cmi@nvidia.com"
+	git config --global user.name "Chris Mi"
+}
